@@ -1,6 +1,6 @@
 {
   "name": "ollim-check",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Offline checks and diffs for Korean e-commerce catalog updates",
   "private": true,
   "license": "MIT",

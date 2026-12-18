@@ -4,7 +4,7 @@
 
 원본과 수정본의 행 순서가 달라도 상품 코드나 품목 코드가 같으면 연결합니다. 49,000원에서 4,900원으로 바뀐 가격, 두 번 들어간 코드, 줄어든 옵션을 먼저 살펴볼 수 있습니다.
 
-**[올림체크 실행 파일 받기 (HTML)](https://github.com/zkdzhznwld-has/ollim-check/releases/latest/download/ollim-check.html)** · [버전별 변경 사항](https://github.com/zkdzhznwld-has/ollim-check/releases) · [English guide](README.en.md)
+**[웹에서 바로 검사하기](https://zkdzhznwld-has.github.io/ollim-check/)** · [오프라인 파일 받기](https://github.com/zkdzhznwld-has/ollim-check/releases/latest/download/ollim-check.html) · [사용 의견 남기기](https://github.com/zkdzhznwld-has/ollim-check/discussions/1) · [English guide](README.en.md)
 
 [검사 규칙](docs/rules.md) · [오류 제보](https://github.com/zkdzhznwld-has/ollim-check/issues/new/choose) · [참여 방법](CONTRIBUTING.md)
 
@@ -12,7 +12,7 @@
 
 ## 바로 사용하기
 
-1. 위 링크에서 **ollim-check.html**을 내려받아 브라우저에서 여세요. 설치와 로그인이 필요 없습니다. 소스 코드를 내려받았다면 압축을 풀고 **index.html**을 여세요.
+1. **웹에서 바로 검사하기**를 누르세요. 설치와 로그인이 필요 없습니다. 인터넷 없이 사용할 때는 **ollim-check.html**을 미리 내려받고 브라우저로 여세요. 소스 코드를 받았다면 압축을 풀고 **index.html**을 여세요.
 2. 첫 화면의 가상 상품표를 살펴보세요. 9행에서 코드 중복 1건, 주의 3건, 일반 변경 1건을 확인할 수 있습니다. 각 항목을 누르면 확인 방법이 열립니다.
 3. **내 상품표로 시작**을 누르고 **수정본**에 CSV 또는 TSV를 넣습니다. 엑셀은 열 제목을 포함해 복사한 다음 **붙여넣기**를 누르세요.
 4. **원본**도 추가하면 같은 코드끼리 비교합니다. 가격 변동 주의 기준은 기본 30%이며 화면에서 바꿀 수 있습니다.

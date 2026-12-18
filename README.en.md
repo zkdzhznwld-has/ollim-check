@@ -2,7 +2,7 @@
 
 An offline catalog diff for sellers updating Korean online stores. Find a missing zero in a price, a duplicate identifier or a changed option group before importing a catalog. The interface and explanations are in Korean. The CLI emits stable rule IDs for automation.
 
-[Download the offline HTML](https://github.com/zkdzhznwld-has/ollim-check/releases/latest/download/ollim-check.html) · [한국어 설명](README.md) · [Contributing](CONTRIBUTING.md)
+[Try in your browser](https://zkdzhznwld-has.github.io/ollim-check/) · [Download the offline HTML](https://github.com/zkdzhznwld-has/ollim-check/releases/latest/download/ollim-check.html) · [한국어 설명](README.md) · [Contributing](CONTRIBUTING.md)
 
 ## Try it
 

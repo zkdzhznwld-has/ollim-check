@@ -139,7 +139,7 @@
     $('toggle').textContent = example ? '내 상품표로 시작' : '예시 보기';
     if (example) $('toggle').append(icon('right'));
     $('hint').textContent = example
-      ? '가상 상품표를 검사한 결과입니다. 아래 항목을 누르면 확인 방법이 열립니다.'
+      ? '아래 예시에서 49,000원이 4,900원으로 바뀐 상품을 눌러 보세요. 가입 없이 무료로 검사합니다.'
       : '수정본은 필수입니다. 원본도 넣으면 같은 코드의 가격과 옵션 변화를 비교합니다.';
     $('inputs').replaceChildren(input('before'), input('after'));
     $('error').hidden = $('notes').hidden = true;
@@ -278,6 +278,20 @@
   $('cancel').onclick = () => $('paste').close();
   $('help').onclick = () => $('guide').showModal();
   $('close').onclick = () => $('guide').close();
+  let resetShare;
+  $('share').onclick = async () => {
+    try {
+      // Share only the fixed public URL, never the current location or table contents.
+      await navigator.clipboard.writeText($('shareText').value);
+      $('share').textContent = '링크 복사 완료';
+      clearTimeout(resetShare);
+      resetShare = setTimeout(() => $('share').replaceChildren(icon('copy'), '링크 복사'), 2400);
+    } catch {
+      $('shareFallback').showModal();
+      $('shareText').select();
+    }
+  };
+  $('shareClose').onclick = () => $('shareFallback').close();
   $('download').onclick = () => {
     if (!result?.findings.length) return;
     const url = URL.createObjectURL(

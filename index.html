@@ -4,7 +4,26 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; connect-src 'none'">
-<title>올림체크 · 상품표 검사</title>
+<title>올림체크 | 쇼핑몰 상품 엑셀·CSV 비교와 가격 오류 검사</title>
+<meta name="description" content="쇼핑몰 상품을 일괄 수정하기 전에 판매가 오타, 상품코드 중복, 옵션 개수 변경을 찾아보세요. 엑셀에서 붙여넣거나 CSV 원본과 수정본을 비교합니다. 가입 없이 무료로 기기 안에서 검사합니다.">
+<link rel="canonical" href="https://zkdzhznwld-has.github.io/ollim-check/">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#176451">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="올림체크">
+<meta property="og:title" content="49,000원이 4,900원으로? 올림체크로 상품표를 비교하세요">
+<meta property="og:description" content="가격 오타와 중복 코드를 올리기 전에 확인하세요. 가입 없이 예시 표부터 직접 눌러 볼 수 있습니다.">
+<meta property="og:url" content="https://zkdzhznwld-has.github.io/ollim-check/">
+<meta property="og:image" content="https://zkdzhznwld-has.github.io/ollim-check/docs/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="올림체크에서 코튼 셔츠 판매가가 49,000원에서 4,900원으로 내려간 행을 찾은 예시">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%23176451'/%3E%3Cpath d='m8 17 7 8 13-16' stroke='%23caffac' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"올림체크","alternateName":"OllimCheck","url":"https://zkdzhznwld-has.github.io/ollim-check/","inLanguage":"ko","applicationCategory":"BusinessApplication","operatingSystem":"Any","description":"온라인 판매자가 상품표의 코드 중복, 가격 오타와 옵션 변경을 브라우저에서 확인하는 오픈소스 도구","offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"license":"https://github.com/zkdzhznwld-has/ollim-check/blob/main/LICENSE","screenshot":"https://zkdzhznwld-has.github.io/ollim-check/docs/preview.png"}
+</script>
 <link rel="stylesheet" href="web/style.css">
 </head>
 <body>
@@ -19,14 +38,14 @@
 <symbol id="icon-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
 </svg>
 <header><div class="wrap">
-  <div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#176451"/><path d="M9 11h11M9 17h7M9 23h3" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><path d="m17 22 3.5 3.5L28 15" fill="none" stroke="#baff9b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>올림체크<span>v0.1.0</span></div>
+  <div class="brand"><svg class="logo" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#176451"/><path d="M9 11h11M9 17h7M9 23h3" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><path d="m17 22 3.5 3.5L28 15" fill="none" stroke="#baff9b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>올림체크<span>v0.1.1</span></div>
   <div class="tools"><span class="private"><svg><use href="#icon-lock"/></svg>파일은 이 기기에서만 처리됩니다</span>
   <button id="help" class="quiet"><svg><use href="#icon-help"/></svg>사용법</button></div>
 </div></header>
 <main class="wrap">
   <div class="intro">
-    <div><div class="titleline"><h1>상품표 검사</h1><span id="tag">예시 데이터</span></div>
-    <p id="hint">예시로 결과를 살펴보세요. 아래 항목을 누르면 확인 방법이 열립니다.</p></div>
+    <div><div class="titleline"><h1>쇼핑몰 상품표 검사</h1><span id="tag">예시 데이터</span></div>
+    <p id="hint">엑셀에서 붙여넣거나 CSV 파일을 열어 가격 오타, 코드 중복과 옵션 변경을 무료로 확인하세요.</p></div>
     <div class="actions"><button id="reset" class="quiet" hidden>모두 지우기</button><button class="primary" id="toggle">내 상품표로 시작 <svg><use href="#icon-right"/></svg></button></div>
   </div>
   <div class="inputs" id="inputs"></div>
@@ -52,8 +71,23 @@
     <div class="format">상품코드　 상품명　 판매가　 옵션입력　 판매상태　 진열상태</div>
     <p>상품코드, 품목코드, SKU 중 한 열은 필수입니다. 나머지는 있는 열만 검사합니다.</p>
   </section>
-  <footer>올림체크는 업로드 전 검토를 돕는 독립 도구입니다. 원본을 수정하거나 쇼핑몰에 접속하지 않습니다.</footer>
+  <section class="outreach" aria-labelledby="feedback">
+    <div><h2 id="feedback">어떤 항목이 도움이 됐나요?</h2>
+      <p>인식하지 못한 열이 있다면 제목만 알려 주세요. 실제 상품표나 개인정보는 올리지 마세요.</p></div>
+    <div class="actions">
+      <a class="asklink" href="https://github.com/zkdzhznwld-has/ollim-check/discussions/1" target="_blank" rel="noopener noreferrer">의견 남기기 ↗</a>
+      <button type="button" id="share" aria-live="polite"><svg><use href="#icon-copy"/></svg>링크 복사</button>
+    </div>
+  </section>
+  <footer><nav aria-label="도움말과 자료">
+    <a href="https://zkdzhznwld-has.github.io/ollim-check/guide/" target="_blank" rel="noopener noreferrer">상품표 비교 가이드</a>
+    <a href="https://github.com/zkdzhznwld-has/ollim-check/releases/latest/download/ollim-check.html" target="_blank" rel="noopener noreferrer">오프라인 파일 받기</a>
+    <a href="https://github.com/zkdzhznwld-has/ollim-check" target="_blank" rel="noopener noreferrer">소스 코드</a>
+  </nav>올림체크는 업로드 전 검토를 돕는 독립 도구입니다. 원본을 수정하거나 쇼핑몰에 접속하지 않습니다.</footer>
 </main>
+<dialog id="shareFallback"><h2>올림체크 링크 복사</h2><p>아래 주소를 복사하세요. 검사한 상품표는 링크에 포함되지 않습니다.</p>
+  <input id="shareText" aria-label="올림체크 공개 주소" readonly value="https://zkdzhznwld-has.github.io/ollim-check/">
+  <div class="actions"><button type="button" id="shareClose">닫기</button></div></dialog>
 <dialog id="paste">
   <h2 id="pasteTitle">표 붙여넣기</h2><p>엑셀에서 제목 행을 포함해 복사한 뒤 아래에 붙여넣으세요.</p>
   <textarea id="text" spellcheck="false" autocomplete="off" aria-label="표 데이터" placeholder="상품코드　상품명　판매가&#10;A001　　 머그컵　12000"></textarea>

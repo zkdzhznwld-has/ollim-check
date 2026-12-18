@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>엑셀 상품표 두 개 비교하기 | 판매가 오타와 옵션 변경 점검법 · 올림체크</title>
+<meta name="description" content="쇼핑몰 상품 가격을 일괄 수정하기 전에 엑셀에서 상품코드로 원본과 수정본을 비교하는 방법입니다. 예시 CSV 2개와 가격 오류, 옵션 변경, 중복 코드 점검 순서를 제공합니다.">
+<link rel="canonical" href="https://zkdzhznwld-has.github.io/ollim-check/guide/">
+<meta property="og:title" content="엑셀 상품표, 올리기 전에 점검할 세 가지">
+<meta property="og:description" content="같은 코드를 기준으로 원본과 수정본을 비교하세요. 예시 CSV로 직접 따라 할 수 있습니다.">
+<meta property="og:image" content="https://zkdzhznwld-has.github.io/ollim-check/docs/share.png">
+<meta property="og:url" content="https://zkdzhznwld-has.github.io/ollim-check/guide/">
+<style>
+*{box-sizing:border-box}body{background:#f5f8f7;margin:0;color:#142d2a;font:16px/1.8 'Malgun Gothic',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}main,header{max-width:800px;padding:0 24px;margin:auto}header{display:flex;align-items:center;justify-content:space-between;margin-top:22px;font-size:14px}header a:first-child{font-weight:bold;font-size:21px;text-decoration:none}a{color:#176451;text-underline-offset:4px}h1,h2{line-height:1.4;letter-spacing:-.055em}h1{font-size:clamp(29px,5vw,41px);margin:12px 0 18px}h2{font-size:23px;margin-top:38px}h3{font-size:17px;margin-bottom:0}p{margin:8px 0 16px;color:#334f49}.lead{padding:44px 0 28px}.kicker{color:#176451;font-size:14px;font-weight:700}.button{display:inline-block;color:white;background:#176451;padding:11px 19px;font-weight:bold;text-decoration:none;border-radius:9px}.files{font-size:14px;margin-top:18px;display:flex;flex-wrap:wrap;gap:18px}table{width:100%;text-align:left;border-spacing:0;overflow:hidden;background:white;border:1px solid #d9e5e0;border-radius:12px;font-size:clamp(12px,2vw,15px)}td,th{padding:12px 10px}th{background:#e2f0e9}td{border-top:1px solid #e5eeea}strong{color:#a0471f}aside{margin:32px 0;background:#e5f2eb;padding:19px;border-radius:12px;font-size:14px}footer{margin:40px 0 65px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+</style>
+</head>
+<body>
+<header><a href="../">올림체크</a><a href="../">상품표 검사로 이동 →</a></header>
+<main>
+<section class="lead">
+<span class="kicker">쇼핑몰 운영 가이드　/　엑셀 · CSV</span>
+<h1>상품표를 올리기 전에<br>어느 가격이 바뀌었는지 확인하세요</h1>
+<p>할인 행사를 앞두고 엑셀을 정렬했다면 원본 2행과 수정본 2행의 상품이 다를 수 있습니다. 두 표를 상품 코드로 연결하면 행 순서가 바뀌어도 다음과 같은 차이를 찾을 수 있습니다.</p>
+<a class="button" href="../">가상 상품 9행으로 직접 해보기 →</a>
+</section>
+<table>
+<thead><tr><th>상품</th><th>수정 전</th><th>수정 후</th><th>확인할 점</th></tr></thead>
+<tbody>
+<tr><td>코튼 셔츠</td><td>49,000원</td><td><strong>4,900원</strong></td><td>90% 인하</td></tr>
+<tr><td>캔버스 백</td><td>크림·블랙</td><td><strong>크림</strong></td><td>색상 1개 감소</td></tr>
+<tr><td>린넨 팬츠</td><td>판매함</td><td><strong>판매 안 함</strong></td><td>판매 중지</td></tr>
+</tbody></table>
+<div class="files"><a href="../examples/before.csv" download>원본 예시 CSV ↓</a><a href="../examples/after.csv" download>수정본 예시 CSV ↓</a></div>
+<h2>엑셀 파일 두 개를 비교하는 순서</h2>
+<ol>
+<li>엑셀에서 수정 전 파일을 따로 보관합니다. <b>상품코드, 상품명, 판매가</b> 열을 제목 행까지 포함해 복사합니다. 품목 단위로 관리한다면 두 표에 모두 품목코드나 SKU를 넣으세요.</li>
+<li>올림체크에서 <b>내 상품표로 시작 → 원본 → 붙여넣기</b>를 선택하고 복사한 표를 넣습니다. 수정 후 파일도 같은 방법으로 수정본에 넣습니다. CSV나 TSV라면 파일을 직접 선택할 수 있습니다.</li>
+<li>일대일로 비교된 행 수와 검사한 열을 먼저 확인하세요. 결과 행을 누르면 어떤 셀을 다시 봐야 할지 표시됩니다.</li>
+</ol>
+<h2>결과에서 먼저 볼 세 가지</h2>
+<h3>1. 중복 코드를 먼저 정리합니다</h3>
+<p>예시의 포켓 파우치와 지퍼 파우치는 수정본 5행과 8행의 코드가 같습니다. 한쪽을 임의로 선택하면 가격 비교가 틀릴 수 있어 두 행 모두 비교에서 제외합니다. 각 상품의 원래 코드를 확인하고 다시 검사하세요.</p>
+<h3>2. 할인율과 가격 자릿수를 확인합니다</h3>
+<p>49,000원을 10% 할인하면 44,100원입니다. 4,900원을 입력하면 90% 인하로 표시됩니다. 기본 주의 기준은 30%입니다. 소폭 인상만 계획했다면 10%로 낮춰 볼 수 있습니다.</p>
+<h3>3. 옵션별 값의 개수와 순서를 봅니다</h3>
+<p>가방의 블랙 색상을 지우면 색상 값이 두 개에서 하나로 줄어듭니다. 카페24에서는 옵션 수 변경으로 재고 수량과 품목 코드가 초기화될 수 있습니다. 수정 전 <a href="https://support.cafe24.com/hc/ko/articles/8469231441177" rel="noopener noreferrer">카페24의 옵션 수정 안내</a>를 확인하고 원본을 보관하세요.</p>
+<aside>기존 상품을 수정할 때 쓰는 도구입니다. 신규 등록용 빈 상품 코드와 의도적으로 제외한 행은 직접 확인하세요. XLSX 파일은 엑셀에서 복사해 붙여넣습니다. 올림체크는 상품을 쇼핑몰에 등록하지 않습니다. 저장한 검사 결과는 검토용입니다.</aside>
+<footer><a class="button" href="../">내 상품표 검사하기</a><a href="https://github.com/zkdzhznwld-has/ollim-check/discussions/1" rel="noopener noreferrer">사용 의견 남기기 ↗</a></footer>
+</main></body>
+</html>

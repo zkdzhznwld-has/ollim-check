@@ -1,3 +1,61 @@
+.outreach {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 28px;
+  padding: 24px;
+  border-radius: 14px;
+  background: #e5f2eb;
+}
+.outreach h2 {
+  font-size: 17px;
+}
+.outreach p {
+  color: #445e52;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.outreach a,
+footer a {
+  color: #176451;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  font-weight: 700;
+}
+.outreach a {
+  font-size: 14px;
+  margin-right: 8px;
+}
+footer nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+#shareText {
+  width: 100%;
+  margin: 16px 0 0;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+@media (max-width: 500px) {
+  .outreach {
+    padding: 16px;
+  }
+  .outreach .actions {
+    justify-content: space-between;
+    width: 100%;
+  }
+  .titleline {
+    flex-wrap: wrap;
+  }
+}
 :root {
   color-scheme: light;
   --dark: #142d2a;
