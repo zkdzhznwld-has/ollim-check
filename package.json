@@ -1,0 +1,15 @@
+{
+  "name": "ollim-check",
+  "version": "0.1.0",
+  "description": "Offline checks and diffs for Korean e-commerce catalog updates",
+  "private": true,
+  "license": "MIT",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

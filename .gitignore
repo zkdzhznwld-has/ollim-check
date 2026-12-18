@@ -1,0 +1,14 @@
+dist/
+node_modules/
+*.zip
+*.log
+.DS_Store
+Thumbs.db
+.env*
+*.pem
+*.tsv
+*.xlsx
+*.xls
+*.csv
+!examples/before.csv
+!examples/after.csv
