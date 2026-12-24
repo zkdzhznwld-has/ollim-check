@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'self';base-uri 'none';form-action 'none';connect-src 'none'">
+<title>할인 판매가 계산기 · 입력한 가격과 할인율 검산 | 올림체크</title>
+<meta name="description" content="정상가와 할인율로 예상 판매가를 계산하고, 쇼핑몰에 입력한 금액과 얼마가 다른지 바로 확인하세요. 엑셀 상품표 여러 행을 한꺼번에 비교할 수도 있습니다.">
+<link rel="canonical" href="https://zkdzhznwld-has.github.io/ollim-check/discount/">
+<meta property="og:title" content="49,000원에서 10% 할인, 4,900원에 올리셨나요?">
+<meta property="og:description" content="할인액을 판매가로 잘못 적었는지 확인하세요. 내 가격으로 바로 검산할 수 있습니다.">
+<meta property="og:url" content="https://zkdzhznwld-has.github.io/ollim-check/discount/">
+<meta property="og:image" content="https://zkdzhznwld-has.github.io/ollim-check/docs/share.png">
+<style>
+*{box-sizing:border-box}
+body {margin:0;color:#132f28;background:#f5f8f6;font:16px/1.6 system-ui,"Malgun Gothic",sans-serif;letter-spacing:-.035em;word-break:keep-all}
+main,header,footer {width:min(94%,880px);margin:auto}
+header,footer,.row,.cta {display:flex;align-items:center;justify-content:space-between;gap:16px}
+header {padding:28px 8px 34px}
+.brand {display:flex;align-items:center;gap:8px;text-decoration:none;font-size:21px;letter-spacing:-.06em;color:#142d2a}
+a {color:#176451;text-underline-offset:4px;font-weight:700}
+h1,h2,p{margin:0}h1 {font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;letter-spacing:-.065em;margin-bottom:10px}
+h2{font-size:1.22rem;letter-spacing:-.055em}
+p{color:#49645e} .deck{padding:0 8px 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+section{padding:clamp(18px,3vw,32px);border-radius:18px;border:1px solid #d8e4dd;background:white;min-width:0}
+button,input{font:inherit}
+button{padding:7px 13px;background:#eef4f0;border:none;border-radius:9px;color:#1a574b;font-weight:700;cursor:pointer;font-size:.92rem}
+label{display:block;margin:14px 0 5px;font-size:.94rem;font-weight:650}
+input{font-variant-numeric:tabular-nums;width:100%;padding:9px 13px;background:white;color:#183129;font-size:1.24rem;border-radius:9px;border:1px solid #a4b9b2}
+:focus-visible{outline:3px solid #c97619;outline-offset:3px}
+#answer{background:#104b40;color:white;display:flex;flex-direction:column;justify-content:center;gap:13px}
+#answer h2{font-size:1rem;color:#c9e7db;letter-spacing:-.025em}
+#answer p{color:#e3f8ed;overflow-wrap:anywhere}
+#expected{font-size:clamp(1.8rem,3.6vw,2.65rem);line-height:1.2;letter-spacing:-.04em;color:#c2ffa7;overflow-wrap:anywhere}
+#delta{border-top:1px solid #42756b;padding-top:18px;font-size:1.17rem;font-weight:700}
+#answer.warn #delta {color:#ffd9a0}
+small{display:block;font-size:.875rem;line-height:1.6;color:#536b64;margin:13px 8px 28px}
+.cta{background:#e0efe5;border:0;flex-wrap:wrap}
+.cta p{margin-top:4px;max-width:500px}
+.cta a{background:#176451;color:white;text-decoration:none;padding:13px 18px;border-radius:10px;text-align:center}
+.cta a:hover{background:#104b40}
+footer{padding:24px 8px 40px;flex-wrap:wrap;font-size:.94rem}
+@media(max-width:680px){.grid{grid-template-columns:1fr;gap:12px}header{padding:20px 4px 24px;font-size:.88rem}.deck{padding:0 4px 18px}.cta a{width:100%}.row{gap:6px}label{margin:10px 0 4px}#answer{gap:8px}#delta{padding-top:12px}}
+</style>
+<script src="price.js" defer></script>
+</head>
+<body>
+<header><a class="brand" href="../"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="11" fill="#176451"/><path d="M9 11h11M9 17h7M9 23h3" stroke="#fff" stroke-width="2.7" stroke-linecap="round"/><path d="m17 22 3.5 3.5L28 15" fill="none" stroke="#baff9b" stroke-width="3.3" stroke-linecap="round" stroke-linejoin="round"/></svg>올림체크</a><a href="../guide/">상품표 비교 가이드</a></header>
+<main>
+<div class="deck">
+<h1>할인액을 판매가로 적으셨나요?</h1>
+<p>정상가와 할인율을 바꿔 보세요. 입력한 판매가가 예상 금액과 맞는지 바로 확인합니다.</p>
+</div>
+<div class="grid">
+<section aria-label="검산할 금액">
+<div class="row"><h2 id="heading">예시 가격</h2><button type="button" id="clear">내 가격 입력</button></div>
+<label for="base">정상가 (원)</label>
+<input id="base" inputmode="numeric" autocomplete="off" maxlength="20" value="49,000" placeholder="예) 49,000">
+<label for="rate">할인율 (%)</label>
+<input id="rate" inputmode="decimal" autocomplete="off" maxlength="7" value="10" placeholder="예) 10">
+<label for="entered">쇼핑몰에 입력할 판매가 (원) · 선택</label>
+<input id="entered" inputmode="numeric" autocomplete="off" maxlength="20" value="4,900" placeholder="비교할 금액">
+</section>
+<section id="answer" aria-live="polite" aria-atomic="true">
+<h2>할인 후 예상 판매가</h2>
+<strong id="expected">계산 중</strong>
+<p id="saved"></p>
+<p id="delta"></p>
+<p id="tip"></p>
+</section>
+</div>
+<noscript>브라우저에서 자바스크립트를 켜고 다시 열어 주세요.</noscript>
+<small>원 단위 반올림 기준입니다. 쇼핑몰의 절사 규칙과 추가 쿠폰에 따라 달라질 수 있습니다. 입력값은 이 화면에서만 계산합니다.</small>
+<section class="cta">
+<div><h2>행사 상품이 여러 개라면</h2><p>수정 전후 엑셀에서 상품코드와 판매가 열을 제목과 함께 붙여넣으세요. 상품별로 실제 가격이 얼마나 바뀌었는지 보여 줍니다.</p></div>
+<a href="../#start">내 상품표 비교하기</a>
+</section>
+</main>
+<footer><a href="../">가상 상품 9개로 연습하기</a><a rel="noreferrer" href="https://ollim-check-feedback.workspace-189674.chatgpt.site/">상품표 검사 후기 남기기</a></footer>
+</body></html>

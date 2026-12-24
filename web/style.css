@@ -28,6 +28,19 @@ footer a {
   font-size: 14px;
   margin-right: 8px;
 }
+.outreach .respond {
+  color: white;
+  background: #176451;
+  border-radius: 9px;
+  padding: 11px 17px;
+  text-decoration: none;
+}
+.outreach .respond:hover {
+  background: #0d4c3e;
+}
+.outreach .actions {
+  flex-wrap: wrap;
+}
 footer nav {
   display: flex;
   align-items: center;

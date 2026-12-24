@@ -306,5 +306,5 @@
     setTimeout(() => URL.revokeObjectURL(url), 30000);
   };
   for (const event of ['dragover', 'drop']) window.addEventListener(event, (e) => e.preventDefault());
-  setDemo(true);
+  setDemo(location.hash !== '#start');
 })();

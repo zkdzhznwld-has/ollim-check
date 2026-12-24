@@ -6,7 +6,9 @@
 
 **[웹에서 바로 검사하기](https://zkdzhznwld-has.github.io/ollim-check/)** · [오프라인 파일 받기](https://github.com/zkdzhznwld-has/ollim-check/releases/latest/download/ollim-check.html) · [사용 의견 남기기](https://github.com/zkdzhznwld-has/ollim-check/discussions/1) · [English guide](README.en.md)
 
-[검사 규칙](docs/rules.md) · [오류 제보](https://github.com/zkdzhznwld-has/ollim-check/issues/new/choose) · [참여 방법](CONTRIBUTING.md)
+[할인 판매가 검산](https://zkdzhznwld-has.github.io/ollim-check/discount/) · [로그인 없이 두 문항에 답하기](https://ollim-check-feedback.workspace-189674.chatgpt.site/) · [검사 규칙](docs/rules.md) · [오류 제보](https://github.com/zkdzhznwld-has/ollim-check/issues/new/choose) · [참여 방법](CONTRIBUTING.md)
+
+검사 중에 상품표를 전송하지 않습니다. 후기는 별도 페이지에서 직접 보내는 경우에만 두 가지 선택을 날짜별로 합산합니다. GitHub에 글을 쓰실 때에도 실제 상품표나 개인 정보는 올리지 마세요.
 
 ![올림체크에서 예시 상품표를 비교한 화면](docs/preview.png)
 
