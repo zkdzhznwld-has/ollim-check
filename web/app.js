@@ -35,8 +35,18 @@
     $('threshold').value = '30';
     refresh();
   }
+  function explainError(host, message) {
+    // Keep the fixed survey link independent of the input, error and current URL.
+    const link = $('surveyLink').cloneNode(false);
+    link.removeAttribute('id');
+    link.className = 'trouble-link';
+    link.textContent = '여기서 막혔어요 ↗';
+    const help = el('span', 'trouble');
+    help.append(link, el('span', '', '선택형 설문 · 상품표와 오류 내용은 전송하지 않습니다.'));
+    host.replaceChildren(document.createTextNode(message), help);
+  }
   function problem(message) {
-    $('error').textContent = message;
+    explainError($('error'), message);
     $('error').hidden = false;
   }
   function commit(side, entry) {
@@ -134,6 +144,8 @@
     return box;
   }
   function refresh() {
+    $('headerNote').textContent = '';
+    $('headerFallback').hidden = true;
     $('tag').hidden = !example;
     $('reset').hidden = example || !(state.after || state.before);
     $('toggle').textContent = example ? '내 상품표로 시작' : '예시 보기';
@@ -260,6 +272,21 @@
     setDemo(!example);
   };
   $('reset').onclick = () => setDemo(false);
+  $('copyHeader').onclick = async () => {
+    const headers = '상품코드\t상품명\t판매가\t옵션입력\t판매상태\t진열상태';
+    const fallback = $('headerFallback');
+    try {
+      await navigator.clipboard.writeText(headers);
+      fallback.hidden = true;
+      $('headerNote').textContent = '새 엑셀 시트의 A1에 붙여넣고, 두 번째 행부터 데이터를 채우세요.';
+    } catch {
+      fallback.value = headers;
+      fallback.hidden = false;
+      fallback.focus();
+      fallback.select();
+      $('headerNote').textContent = '아래 제목 행을 직접 복사해 새 엑셀 시트의 A1에 붙여넣으세요.';
+    }
+  };
   $('apply').onclick = () => {
     try {
       if (new TextEncoder().encode($('text').value).length > Sheet.MAX_BYTES)
@@ -268,9 +295,10 @@
       commit(target, label(target, '붙여넣은 ' + names[target], table));
       $('paste').close();
     } catch (err) {
-      $('pasteError').textContent = err.message;
+      explainError($('pasteError'), err.message);
     }
   };
+  $('text').addEventListener('input', () => $('pasteError').replaceChildren());
   $('paste').onclose = () => {
     $('text').value = '';
     $('pasteError').textContent = '';

@@ -370,6 +370,21 @@ h2 {
   background: #fff5f5;
   border-color: #f7cccc;
 }
+.trouble {
+  display: flex;
+  align-items: center;
+  gap: 3px 10px;
+  flex-wrap: wrap;
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.trouble-link {
+  color: #135c49;
+  font-weight: 700;
+  padding: 7px 0;
+  text-underline-offset: 4px;
+}
 #total {
   font-size: 15px;
   color: var(--green);
@@ -546,6 +561,20 @@ summary small {
 #empty h2 {
   margin-bottom: 12px;
   color: var(--dark);
+}
+#headerNote:not(:empty) {
+  color: var(--green);
+  margin-bottom: 8px;
+}
+#copyHeader {
+  margin: 0 auto 12px;
+}
+#headerFallback {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  height: 84px;
+  margin: 0 auto 12px;
 }
 .format {
   background: #f1f6f3;
